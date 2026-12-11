@@ -305,7 +305,11 @@ runs:
 
     - name: Setup Rust Caching
       if: inputs.cache == 'true'
+<<<<<<< 1abf0e8a459245369a0138e9105dfd3ce317cd1b
       uses: step-security/rust-cache@851174d9a2fdc03e0896e02844dcc61d81dd7851 # v2.9.1
+=======
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+>>>>>>> 71476564bee7edee3536308f8c275b55f535a660
       with:
         workspaces: ${{ inputs.cache-workspaces || inputs.rust-src-dir }}
         cache-directories: ${{inputs.cache-directories}}
