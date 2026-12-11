@@ -5,8 +5,8 @@
   "action_type": "composite",
   "upstream": {
     "repository": "actions-rust-lang/setup-rust-toolchain",
-    "synced_tag": "v2.0.0",
-    "synced_commit": "ecabd13d1c56bd1345c230e542e9144811ad706f",
+    "synced_tag": "v2.0.1",
+    "synced_commit": "a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
     "archived": false
   }
 }
