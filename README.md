@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: step-security/setup-rust-toolchain@v1
+      - uses: step-security/setup-rust-toolchain@v2
       - run: cargo test --all-features
 
   # Check formatting with rustfmt
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # Ensure rustfmt is installed and setup problem matcher
-      - uses: step-security/setup-rust-toolchain@v1
+      - uses: step-security/setup-rust-toolchain@v2
         with:
           components: rustfmt
       - name: Rustfmt Check
