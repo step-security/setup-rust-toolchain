@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: step-security/setup-rust-toolchain@v1
+      - uses: step-security/setup-rust-toolchain@v2
       - run: cargo test --all-features
 
   # Check formatting with rustfmt
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # Ensure rustfmt is installed and setup problem matcher
-      - uses: step-security/setup-rust-toolchain@v1
+      - uses: step-security/setup-rust-toolchain@v2
         with:
           components: rustfmt
       - name: Rustfmt Check
@@ -74,17 +74,6 @@ Afterward, the `components` and `target` specified via inputs are installed in a
 | `rust-src-dir`           | Path from root directory to directory with the Rust source directory (if its not in the root of the repository). Sets a default value for `cache-workspaces` that enables caching. |               |
 
 [`step-security/rust-cache`]: https://github.com/step-security/rust-cache
-
-### RUSTFLAGS
-
-By default, this action leaves `RUSTFLAGS` unset and instead uses `CARGO_BUILD_WARNINGS=deny` (via the `build-warnings` input) to enforce warning-free compilations. This is supported by Cargo 1.97+ and avoids the mutual-exclusivity issue with `target.*.rustflags` and `build.rustflags`.
-
-- If `RUSTFLAGS` is already set, no modifications of the variable are made and the original value remains.
-- If `RUSTFLAGS` is unset and the `rustflags` input is empty (i.e., the empty string), then it will remain unset.
-  Use this, if you want to prevent the value from being set because you make use of `target.*.rustflags` or `build.rustflags`.
-- Otherwise, the environment variable `RUSTFLAGS` is set to the content of `rustflags`.
-
-You can read more rustflags, and their load order, in the [Cargo reference].
 
 ## Outputs
 
